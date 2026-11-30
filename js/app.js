@@ -158,6 +158,7 @@ function pintarElegir(zona, p, previa, guardada, listo, ejercicio) {
         : o;
       return `<button class="opcion${o.icono ? ' con-icono' : ''}${marca}" data-i="${i}">${contenido}</button>`;
     }).join('')}</div>`;
+  zona.classList.toggle('dibujo-y-apiladas', Boolean(p.img && ejercicio.apiladas));
   if (p.pulsos) activarReproductor(zona, p);
   if (ejercicio.hablar) zona.querySelector('.escuchar').onclick = () => hablar(p.pregunta);
 

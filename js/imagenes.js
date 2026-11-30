@@ -430,7 +430,11 @@ function cubeta(color) {
 
 // Escenas de "in, on, under" compuestas con los dibujos de clase
 Object.assign(IMG, {
-  libroPapelera: `<g transform="rotate(-15 50 30)">${poner('libro', 30, 2, 44)}</g>${poner('papelera', 14, 26, 72)}`,
+  // Papelera transparente para que se vea el libro dentro
+  libroPapelera: `<g transform="rotate(-12 50 68)">${poner('libro', 30, 46, 40)}</g>
+    <path d="M22 26 H78 L70 92 H30Z" fill="#bfe7ff" fill-opacity=".45" stroke="#5d6873" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="18" y="20" width="64" height="9" rx="3" fill="#5d6873"/>
+    <path d="M30 36 L33 56" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`,
   ordenadorMesa: `${poner('mesa', 0, 6, 100)}${poner('ordenador', 25, 6, 50)}`,
   libroEstanteria: `${poner('libro', 32, 26, 48)}<rect x="8" y="68" width="84" height="8" rx="2" fill="#a0632e"/>
     <path d="M18 76 V88 L30 76Z M82 76 V88 L70 76Z" fill="#5d3a1a"/>`,

@@ -362,7 +362,7 @@ const EJERCICIOS = {
       ]
     },
     {
-      titulo: 'In, on, under', tipo: 'elegir', preguntas: [
+      titulo: 'In, on, under', tipo: 'elegir', apiladas: true, preguntas: [
         { pregunta: 'Look and match', img: 'libroPapelera', opciones: EN_SOBRE_DEBAJO, correcta: 2 },
         { pregunta: 'Look and match', img: 'ordenadorMesa', opciones: EN_SOBRE_DEBAJO, correcta: 0 },
         { pregunta: 'Look and match', img: 'libroEstanteria', opciones: EN_SOBRE_DEBAJO, correcta: 4 },
