@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Pide al navegador que no guarde la página en caché -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>PRIMARIA DIGITAL</title>
-  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Los estilos y los scripts se piden con un parámetro distinto en cada carga para que nunca salgan de la caché -->
+  <script>const VERSION = Date.now();</script>
+  <script>document.write(`<link rel="stylesheet" href="css/estilos.css?v=${VERSION}">`);</script>
 </head>
 <body>
   <header class="cabecera">
@@ -19,8 +25,8 @@
   </header>
   <main id="app"></main>
 
-  <script src="js/imagenes.js"></script>
-  <script src="js/datos.js"></script>
-  <script src="js/app.js"></script>
+  <script>
+    document.write(['js/imagenes.js', 'js/datos.js', 'js/app.js'].map(js => `<script src="${js}?v=${VERSION}"><\/script>`).join(''));
+  </script>
 </body>
 </html>
