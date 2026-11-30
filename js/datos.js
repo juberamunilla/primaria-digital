@@ -50,12 +50,40 @@ const CURSOS = [
 // tipo 'elegir': "correcta" es la posición (empezando en 0) de la opción correcta;
 //   si hay varias correctas se indican en "correctas". Con "pulsos" se puede escuchar un ritmo
 //   y cada opción es un ritmo (1 = negra, 0 = silencio de negra).
+//   Con "img" se muestra un dibujo encima de las opciones. Las opciones pueden ser textos, dibujos ("img"),
+//   textos con un icono al final ("icono") o cubetas de pintura ("color") que colorean la palabra de "frase".
 // "apiladas": las opciones de texto largas van una debajo de otra ocupando el 96% de la anchura.
+// "cortas": se ponen todas las opciones que quepan en cada línea.
+// "hablar": se puede escuchar la pregunta y cada opción elegida con voz sintetizada en inglés.
 // tipo 'colorear': se escuchan los "pulsos" (1 = sonido, 0 = silencio) y se colorean los cuadrados.
 // "sonido" indica el sonido sintetizado de los pulsos: 'palmada' o 'claqueta'.
 // tipo 'ordenar': se arrastran las "silabas" (en el orden en que se muestran) a las casillas
 //   hasta formar la "solucion". Con "img" se muestra el dibujo de la palabra.
 // tipo 'separar': se arrastran espacios entre las letras de "frase"; en "solucion" cada "-" es un espacio.
+// tipo 'etiquetar': se arrastran las "palabras" (en el orden en que se muestran en el carrusel) debajo de los "dibujos";
+//   cada dibujo indica en "texto" la palabra que le corresponde. Con "escena" los dibujos son cajas a los lados
+//   de la escena (la primera mitad a un lado y la otra al otro), unidas con una línea al punto (x, y) de la escena.
+// Con "escena" en las preguntas de elegir se muestra esa escena de ESCENA encima de la "frase".
+const NUMEROS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const COLORES = [
+  { color: '#e53935', texto: 'rojo' }, { color: '#fb8c00', texto: 'naranja' }, { color: '#1e88e5', texto: 'azul' },
+  { color: '#8e24aa', texto: 'púrpura' }, { color: '#43a047', texto: 'verde' }, { color: '#fdd835', texto: 'amarillo' },
+  { color: '#8d5524', texto: 'marrón' }
+];
+const TIEMPO = ["It's sunny", "It's rainy", "It's windy", "It's cloudy"];
+// Copia de la lista en orden aleatorio (se baraja una vez al cargar la página)
+function barajar(lista) {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+const VERDADERO_FALSO = ['True', 'False'];
+const ES_ESTE = ['Yes, it is.', "No, it isn't."];
+const EN_SOBRE_DEBAJO = ['The computer is on the desktop', 'The computer is under the desktop', 'The book is in the bin', 'The book is in the cupboard', 'The book is on the shelf'];
+
 const EJERCICIOS = {
   101001: [
     {
@@ -248,6 +276,151 @@ const EJERCICIOS = {
         { pregunta: 'Separa las palabras poniendo espacios:', frase: 'Comomuchafruta', solucion: 'Como-mucha-fruta' },
         { pregunta: 'Separa las palabras poniendo espacios:', frase: 'Anaduermepoco', solucion: 'Ana-duerme-poco' },
         { pregunta: 'Separa las palabras poniendo espacios:', frase: 'Bajolasescaleras', solucion: 'Bajo-las-escaleras' }
+      ]
+    }
+  ],
+
+  104001: [
+    {
+      titulo: 'Greetings', tipo: 'elegir', apiladas: true, hablar: true, preguntas: [
+        {
+          pregunta: "What's your name?", correcta: 2,
+          opciones: [{ texto: "It's sunny", icono: 'sol' }, { texto: 'I am 7 years old', icono: 'siete' }, { texto: 'My name is Jaime', icono: 'senor' }]
+        },
+        {
+          pregunta: 'How old are you?', correcta: 1,
+          opciones: [{ texto: 'My name is Jaime', icono: 'senor' }, { texto: 'I am 7 years old', icono: 'siete' }, { texto: "It's sunny", icono: 'sol' }]
+        },
+        {
+          pregunta: "What's the weather like?", correcta: 2,
+          opciones: [{ texto: 'I am 7 years old', icono: 'siete' }, { texto: 'My name is Jaime', icono: 'senor' }, { texto: "It's sunny", icono: 'sol' }]
+        }
+      ]
+    },
+    {
+      titulo: 'Numbers', tipo: 'elegir', cortas: true,
+      preguntas: NUMEROS.map((numero, i) => {
+        const opciones = barajar(NUMEROS);
+        return { pregunta: 'What number is it?', frase: String(i + 1), opciones, correcta: opciones.indexOf(numero) };
+      })
+    },
+    {
+      titulo: 'Colours', tipo: 'elegir', preguntas: [
+        { pregunta: 'Colour the word', frase: 'Yellow', opciones: COLORES, correcta: 5 },
+        { pregunta: 'Colour the word', frase: 'Red', opciones: COLORES, correcta: 0 },
+        { pregunta: 'Colour the word', frase: 'Blue', opciones: COLORES, correcta: 2 },
+        { pregunta: 'Colour the word', frase: 'Brown', opciones: COLORES, correcta: 6 },
+        { pregunta: 'Colour the word', frase: 'Green', opciones: COLORES, correcta: 4 },
+        { pregunta: 'Colour the word', frase: 'Purple', opciones: COLORES, correcta: 3 },
+        { pregunta: 'Colour the word', frase: 'Orange', opciones: COLORES, correcta: 1 }
+      ]
+    },
+    {
+      titulo: 'The weather (1)', tipo: 'unir', preguntas: [
+        {
+          pregunta: 'Match and trace',
+          izquierda: [
+            { id: 'abrigado', img: 'ninoAbrigado', pareja: 'cold' },
+            { id: 'banador', img: 'ninoBanador', pareja: 'hot' }
+          ],
+          derecha: [{ id: 'hot', texto: 'hot' }, { id: 'cold', texto: 'cold' }]
+        },
+        {
+          pregunta: 'Match and trace',
+          izquierda: [
+            { id: 'muneco', img: 'munecoNieve', pareja: 'cold' },
+            { id: 'hoguera', img: 'hoguera', pareja: 'hot' }
+          ],
+          derecha: [{ id: 'hot', texto: 'hot' }, { id: 'cold', texto: 'cold' }]
+        }
+      ]
+    },
+    {
+      titulo: 'The weather (2)', tipo: 'elegir', preguntas: [
+        { pregunta: "What's the weather like?", img: 'lluvia', opciones: TIEMPO, correcta: 1 },
+        { pregunta: "What's the weather like?", img: 'sol', opciones: TIEMPO, correcta: 0 },
+        { pregunta: "What's the weather like?", img: 'nube', opciones: TIEMPO, correcta: 3 },
+        { pregunta: "What's the weather like?", img: 'viento', opciones: TIEMPO, correcta: 2 }
+      ]
+    }
+  ],
+
+  104002: [
+    {
+      titulo: 'Classroom vocabulary', tipo: 'etiquetar', preguntas: [
+        {
+          pregunta: 'Drag and drop the correct words',
+          dibujos: [
+            { img: 'cera', texto: 'Crayon' }, { img: 'boligrafo', texto: 'Pen' }, { img: 'lapiz', texto: 'Pencil' },
+            { img: 'estuche', texto: 'Pencil case' }, { img: 'pegamento', texto: 'Glue' }, { img: 'tijeras', texto: 'Scissors' },
+            { img: 'libro', texto: 'Book' }, { img: 'regla', texto: 'Ruler' }, { img: 'goma', texto: 'Rubber' },
+            { img: 'sacapuntas', texto: 'Sharpener' }, { img: 'ordenador', texto: 'Computer' }, { img: 'papelera', texto: 'Bin' },
+            { img: 'armario', texto: 'Cupboard' }, { img: 'estanteria', texto: 'Shelf' }, { img: 'mesa', texto: 'Desktop' }
+          ],
+          palabras: ['Ruler', 'Bin', 'Crayon', 'Scissors', 'Shelf', 'Pen', 'Rubber', 'Computer', 'Glue', 'Desktop', 'Pencil case', 'Book', 'Sharpener', 'Cupboard', 'Pencil']
+        }
+      ]
+    },
+    {
+      titulo: 'In, on, under', tipo: 'elegir', preguntas: [
+        { pregunta: 'Look and match', img: 'libroPapelera', opciones: EN_SOBRE_DEBAJO, correcta: 2 },
+        { pregunta: 'Look and match', img: 'ordenadorMesa', opciones: EN_SOBRE_DEBAJO, correcta: 0 },
+        { pregunta: 'Look and match', img: 'libroEstanteria', opciones: EN_SOBRE_DEBAJO, correcta: 4 },
+        { pregunta: 'Look and match', img: 'ordenadorDebajoMesa', opciones: EN_SOBRE_DEBAJO, correcta: 1 },
+        { pregunta: 'Look and match', img: 'libroArmario', opciones: EN_SOBRE_DEBAJO, correcta: 3 }
+      ]
+    }
+  ],
+
+  104003: [
+    {
+      titulo: 'Family vocabulary', tipo: 'etiquetar', preguntas: [
+        {
+          pregunta: 'Drag and drop the correct words', escena: 'familia',
+          dibujos: [
+            { texto: 'Grandpa', x: 16, y: 47 }, { texto: 'Grandma', x: 38, y: 47.7 },
+            { texto: 'Dad', x: 70, y: 45.7 }, { texto: 'Brother', x: 78, y: 51.1 },
+            { texto: 'Mum', x: 106, y: 45.7 }, { texto: 'Sister', x: 114, y: 51.5 },
+            { texto: 'Uncle', x: 146, y: 46.4 }, { texto: 'Aunt', x: 172, y: 47 }
+          ],
+          palabras: ['Uncle', 'Grandma', 'Sister', 'Dad', 'Aunt', 'Brother', 'Grandpa', 'Mum']
+        }
+      ]
+    },
+    {
+      titulo: 'Adjectives', tipo: 'elegir', preguntas: [
+        { pregunta: 'Look and choose true or false', escena: 'familiaAdjetivos', frase: 'My mum is tall', opciones: VERDADERO_FALSO, correcta: 0 },
+        { pregunta: 'Look and choose true or false', escena: 'familiaAdjetivos', frase: 'My mum is short', opciones: VERDADERO_FALSO, correcta: 1 },
+        { pregunta: 'Look and choose true or false', escena: 'familiaAdjetivos', frase: 'My grandma is old', opciones: VERDADERO_FALSO, correcta: 0 },
+        { pregunta: 'Look and choose true or false', escena: 'familiaAdjetivos', frase: 'My grandma is young', opciones: VERDADERO_FALSO, correcta: 1 },
+        { pregunta: 'Look and choose true or false', escena: 'familiaAdjetivos', frase: 'My dog is big', opciones: VERDADERO_FALSO, correcta: 0 },
+        { pregunta: 'Look and choose true or false', escena: 'familiaAdjetivos', frase: 'My dog is small', opciones: VERDADERO_FALSO, correcta: 1 }
+      ]
+    },
+    {
+      titulo: 'Is this your...?', tipo: 'elegir', preguntas: [
+        { pregunta: 'Is this your mum?', img: 'bebe', opciones: ES_ESTE, correcta: 1 },
+        { pregunta: 'Is this your mum?', img: 'madre', opciones: ES_ESTE, correcta: 0 },
+        { pregunta: 'Is this your dad?', img: 'bebe', opciones: ES_ESTE, correcta: 1 },
+        { pregunta: 'Is this your dad?', img: 'padre', opciones: ES_ESTE, correcta: 0 },
+        { pregunta: 'Is this your brother?', img: 'perro', opciones: ES_ESTE, correcta: 1 }
+      ]
+    },
+    {
+      titulo: 'Emotions', tipo: 'unir', preguntas: [
+        {
+          pregunta: 'Match and trace',
+          izquierda: [
+            { id: 'contento', img: 'caraContenta', pareja: 'happy' },
+            { id: 'triste', img: 'caraTriste', pareja: 'sad' },
+            { id: 'emocionado', img: 'caraEmocionada', pareja: 'excited' },
+            { id: 'preocupado', img: 'caraPreocupada', pareja: 'worried' }
+          ],
+          derecha: [
+            { id: 'sad', texto: 'sad' }, { id: 'worried', texto: 'worried' },
+            { id: 'excited', texto: 'excited' }, { id: 'happy', texto: 'happy' }
+          ]
+        }
       ]
     }
   ],

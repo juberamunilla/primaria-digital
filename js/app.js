@@ -104,7 +104,8 @@ function pintarPaso() {
   else if (ejercicio.tipo === 'colorear') pintarColorear(zona, p, previa, guardada, listo);
   else if (ejercicio.tipo === 'ordenar') pintarOrdenar(zona, p, previa, guardada, listo);
   else if (ejercicio.tipo === 'separar') pintarSeparar(zona, p, previa, guardada, listo);
-  else pintarElegir(zona, p, previa, guardada, listo, ejercicio.apiladas);
+  else if (ejercicio.tipo === 'etiquetar') pintarEtiquetar(zona, p, previa, guardada, listo);
+  else pintarElegir(zona, p, previa, guardada, listo, ejercicio);
 
   boton.onclick = () => {
     estado.respuestas[indice] = estado.actual;
@@ -129,40 +130,126 @@ function esCorrecta(tipo, p, respuesta) {
   if (tipo === 'colorear') return respuesta.every((marca, i) => marca === p.pulsos[i]);
   if (tipo === 'ordenar') return respuesta.every((s, h) => p.silabas[s] === p.solucion[h]);
   if (tipo === 'separar') return respuesta.join() === espaciosCorrectos(p).join();
+  if (tipo === 'etiquetar') return respuesta.every((s, d) => p.palabras[s] === p.dibujos[d].texto);
   if (p.correctas) return respuesta.length === p.correctas.length && p.correctas.every(i => respuesta.includes(i));
   return respuesta === p.correcta;
 }
 
-// Pregunta de elegir: una o varias opciones, con imágenes, con texto o con ritmos
-function pintarElegir(zona, p, previa, guardada, listo, apiladas) {
+// Pregunta de elegir: una o varias opciones, con imágenes, con texto (y un icono), con colores o con ritmos
+function pintarElegir(zona, p, previa, guardada, listo, ejercicio) {
   const varias = Array.isArray(p.correctas);
   const esBuena = i => varias ? p.correctas.includes(i) : i === p.correcta;
   const marcada = (respuesta, i) => varias ? (respuesta || []).includes(i) : respuesta === i;
   const conImagen = Boolean(p.opciones[0].img);
+  const conColor = Boolean(p.opciones[0].color);
   const conRitmo = Array.isArray(p.opciones[0]);
-  zona.innerHTML = `<p class="pregunta">${p.pregunta}</p>
+  const clases = (conImagen ? ' con-imagen' : '') + (ejercicio.apiladas ? ' apiladas' : '') + (ejercicio.cortas || conColor ? ' cortas' : '');
+  zona.innerHTML = `<p class="pregunta">${p.pregunta}${ejercicio.hablar ? ' <button class="escuchar">▶ Escuchar</button>' : ''}</p>
     ${p.pulsos ? REPRODUCTOR : ''}
-    ${p.frase ? `<p class="frase">${p.frase.replace('X', '<span class="hueco"></span>')}</p>` : ''}
-    <div class="opciones${conImagen ? ' con-imagen' : ''}${apiladas ? ' apiladas' : ''}">${p.opciones.map((o, i) => {
+    ${p.img ? `<svg class="dibujo flexible" viewBox="0 0 100 100" aria-hidden="true">${IMG[p.img]}</svg>` : ''}
+    ${p.escena ? `<div class="escena flexible">${ESCENA[p.escena]}</div>` : ''}
+    ${p.frase ? `<p class="frase${conColor ? ' palabra' : ''}">${p.frase.replace('X', '<span class="hueco"></span>')}</p>` : ''}
+    <div class="opciones${clases}">${p.opciones.map((o, i) => {
       const marca = marcada(previa, i) ? (esBuena(i) ? ' acierto' : ' fallo') : '';
       const contenido = conImagen ? `<svg viewBox="0 0 100 100" role="img" aria-label="${o.texto}">${IMG[o.img]}</svg>`
+        : conColor ? `<svg viewBox="0 0 100 100" role="img" aria-label="${o.texto}">${cubeta(o.color)}</svg>`
+        : o.icono ? `<span>${o.texto}</span><svg class="icono" viewBox="0 0 100 100" aria-hidden="true">${IMG[o.icono]}</svg>`
         : conRitmo ? `<span class="ritmo">${o.map(s => `<svg viewBox="0 0 100 100" aria-hidden="true">${IMG[s ? 'negra' : 'silencioNegra']}</svg>`).join('')}</span>`
         : o;
-      return `<button class="opcion${marca}" data-i="${i}">${contenido}</button>`;
+      return `<button class="opcion${o.icono ? ' con-icono' : ''}${marca}" data-i="${i}">${contenido}</button>`;
     }).join('')}</div>`;
   if (p.pulsos) activarReproductor(zona, p);
+  if (ejercicio.hablar) zona.querySelector('.escuchar').onclick = () => hablar(p.pregunta);
 
   const hueco = zona.querySelector('.hueco');
+  const palabra = zona.querySelector('.palabra');
   const botones = zona.querySelectorAll('.opcion');
-  botones.forEach(b => b.onclick = () => {
+  botones.forEach(b => b.onclick = ev => {
+    const o = p.opciones[b.dataset.i];
     if (varias) b.classList.toggle('elegida');
     else botones.forEach(x => x.classList.toggle('elegida', x === b));
-    if (hueco) hueco.textContent = p.opciones[b.dataset.i];
+    if (hueco) hueco.textContent = o;
+    if (palabra) palabra.style.color = o.color;
+    if (ejercicio.hablar && ev.isTrusted) hablar(o.texto);   // solo al pulsar, no al recuperar la respuesta
     const elegidas = [...botones].filter(x => x.classList.contains('elegida')).map(x => Number(x.dataset.i));
     listo(varias ? (elegidas.length ? elegidas : null) : Number(b.dataset.i));
   });
+  // Al revisar colorear se mantiene el color elegido en el intento anterior, con el contorno verde o rojo
+  if (palabra && previa != null) palabra.classList.add(previa === p.correcta ? 'acierto' : 'fallo');
+  const inicial = guardada != null ? guardada : (palabra ? previa : null);
   if (varias && guardada) guardada.forEach(i => botones[i].click());
-  else if (!varias && guardada != null) botones[guardada].click();
+  else if (!varias && inicial != null) botones[inicial].click();
+}
+
+// Pregunta de etiquetar: se arrastran las palabras del carrusel debajo de cada dibujo.
+// También se puede tocar una palabra y después el dibujo; tocando una palabra colocada vuelve al carrusel.
+// Con "escena" los dibujos son cajas a los lados de la escena, unidas con una línea al punto (x, y) de la escena.
+function pintarEtiquetar(zona, p, previa, guardada, listo) {
+  // puestas[d] es la palabra colocada bajo el dibujo d (o null); al revisar se parte del intento anterior
+  const puestas = [...(guardada || previa || p.dibujos.map(() => null))];
+  let tocada = null;   // palabra del carrusel tocada, pendiente de colocar
+  zona.innerHTML = `<p class="pregunta">${p.pregunta}</p><div class="${p.escena ? 'panel-escena' : 'panel-dibujos'}"></div><div class="carrusel"></div>`;
+  const panel = zona.querySelector('.panel-escena, .panel-dibujos');
+  const carrusel = zona.querySelector('.carrusel');
+  const ficha = (s, clase = '') => `<span class="ficha${clase}" data-s="${s}">${p.palabras[s]}</span>`;
+
+  function pintar() {
+    const tarjetas = p.dibujos.map((d, i) => {
+      const marca = previa ? (p.palabras[previa[i]] === d.texto ? ' acierto' : ' fallo') : '';
+      return `<div class="tarjeta${marca}" data-d="${i}">${d.img ? `<svg viewBox="0 0 100 100" aria-hidden="true">${IMG[d.img]}</svg>` : ''}
+        <div class="etiqueta">${puestas[i] === null ? '' : ficha(puestas[i])}</div></div>`;
+    });
+    const mitad = p.dibujos.length / 2;
+    panel.innerHTML = p.escena
+      ? tarjetas.slice(0, mitad).join('') + `<div class="escena">${ESCENA[p.escena]}</div>` + tarjetas.slice(mitad).join('') + '<svg class="lineas"></svg>'
+      : tarjetas.join('');
+    if (p.escena) trazarLineas();
+    carrusel.innerHTML = p.palabras.map((_, s) => puestas.includes(s) ? '' : ficha(s, s === tocada ? ' elegida' : '')).join('');
+    listo(puestas.includes(null) ? null : [...puestas]);
+  }
+  // Cada línea va desde el punto de la caja más cercano hasta su punto de la escena
+  function trazarLineas() {
+    const escena = panel.querySelector('.escena svg');
+    const matriz = escena.getScreenCTM();
+    const c = panel.getBoundingClientRect();
+    panel.querySelector('.lineas').innerHTML = [...panel.querySelectorAll('.tarjeta')].map(t => {
+      const d = p.dibujos[t.dataset.d];
+      const punto = escena.createSVGPoint();
+      punto.x = d.x;
+      punto.y = d.y;
+      const a = punto.matrixTransform(matriz);
+      const r = t.getBoundingClientRect();
+      const bx = Math.min(Math.max(a.x, r.left), r.right), by = Math.min(Math.max(a.y, r.top), r.bottom);
+      return `<line class="guia" x1="${bx - c.left}" y1="${by - c.top}" x2="${a.x - c.left}" y2="${a.y - c.top}"/><circle cx="${a.x - c.left}" cy="${a.y - c.top}" r="4"/>`;
+    }).join('');
+  }
+  if (p.escena) redibujar = trazarLineas;
+  // Si el dibujo ya tiene palabra, esta pasa al sitio de la que llega (o vuelve al carrusel)
+  const colocar = (s, d) => { const antes = puestas.indexOf(s); if (antes >= 0) puestas[antes] = puestas[d]; puestas[d] = s; };
+  const quitar = s => { const d = puestas.indexOf(s); if (d >= 0) puestas[d] = null; };
+
+  zona.onpointerdown = ev => {
+    const el = ev.target.closest('.ficha');
+    const tarjeta = ev.target.closest('.tarjeta');
+    if (!el) {
+      if (tarjeta && tocada !== null) { colocar(tocada, Number(tarjeta.dataset.d)); tocada = null; pintar(); }
+      return;
+    }
+    ev.preventDefault();
+    const s = Number(el.dataset.s);
+    arrastrar(ev, el, () => {
+      if (tarjeta) quitar(s);
+      else tocada = tocada === s ? null : s;
+      pintar();
+    }, destino => {
+      const t = destino && destino.closest('.tarjeta');
+      if (t) colocar(s, Number(t.dataset.d));
+      else if (tarjeta && destino && destino.closest('.carrusel')) quitar(s);
+      tocada = null;
+      pintar();
+    });
+  };
+  pintar();
 }
 
 // Pregunta de escuchar y colorear: cuadrado verde es sonido y cuadrado hueco es silencio
@@ -193,7 +280,7 @@ function pintarUnir(zona, p, previa, guardada, listo) {
     return `<button class="elemento" data-lado="${lado}" data-id="${e.id}">${lado === 'izq' ? cuerpo + punto : punto + cuerpo}</button>`;
   };
   zona.innerHTML = `<p class="pregunta">${p.pregunta}</p>
-    <div class="unir">
+    <div class="unir" style="--filas: ${p.izquierda.length}">
       <div class="columna">${p.izquierda.map(e => tarjeta(e, 'izq')).join('')}</div>
       <div class="columna">${p.derecha.map(e => tarjeta(e, 'der')).join('')}</div>
       <svg class="lineas"></svg>
@@ -435,6 +522,16 @@ function palmada(t) {
   fuente.buffer = buffer;
   fuente.connect(filtro).connect(audio.destination);
   fuente.start(t);
+}
+
+// Voz sintetizada del navegador en inglés
+function hablar(texto) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const frase = new SpeechSynthesisUtterance(texto);
+  frase.lang = 'en-GB';
+  frase.rate = 0.85;
+  speechSynthesis.speak(frase);
 }
 
 // Claqueta: golpe seco de madera

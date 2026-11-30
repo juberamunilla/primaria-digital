@@ -23,6 +23,7 @@ function cara(animo) {
   if (animo === 'risa') s += '<path d="M43 36 Q50 46 57 36Z" fill="#a33" stroke="#333" stroke-width="1.5"/><circle cx="39" cy="37" r="2.5" fill="#f4a3a3"/><circle cx="61" cy="37" r="2.5" fill="#f4a3a3"/>';
   if (animo === 'triste') s += `<path d="M44 41 Q50 36 56 41" ${TRAZO}/><path d="M40 27 L46 25 M60 27 L54 25" ${TRAZO}/>` + '<path d="M57 34 q-2 4 0 5 q2 -1 0 -5Z" fill="#6cc3f5"/>';
   if (animo === 'enfadado') s += `<path d="M44 40 L56 40" ${TRAZO}/><path d="M39 25 L47 28.5 M61 25 L53 28.5" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>` + '<circle cx="39" cy="37" r="3" fill="#f07070"/><circle cx="61" cy="37" r="3" fill="#f07070"/>';
+  if (animo === 'preocupado') s += `<path d="M43 40 Q46.5 37 50 40 Q53.5 43 57 40" ${TRAZO}/><path d="M40 27 L46 25 M60 27 L54 25" ${TRAZO}/>` + '<path d="M62 20 q-2 4 0 5 q2 -1 0 -5Z" fill="#6cc3f5"/>';
   if (animo === 'grito') s += '<ellipse cx="50" cy="40" rx="5" ry="6" fill="#a33" stroke="#333" stroke-width="1.5"/>' + `<path d="M40 25 L47 24 M60 25 L53 24" ${TRAZO}/>`;
   return s;
 }
@@ -313,8 +314,131 @@ const IMG = {
     <ellipse cx="63" cy="22" rx="13" ry="8" fill="#ffd23f" stroke="#e0a800" stroke-width="2" transform="rotate(-20 63 22)"/>
     <circle cx="50" cy="28" r="6" fill="#e0a800"/>`,
 
-  exclamacion: `<circle cx="50" cy="50" r="44" fill="#d63c3c"/><rect x="43" y="18" width="14" height="44" rx="7" fill="#fff"/><circle cx="50" cy="76" r="8" fill="#fff"/>`
+  exclamacion: `<circle cx="50" cy="50" r="44" fill="#d63c3c"/><rect x="43" y="18" width="14" height="44" rx="7" fill="#fff"/><circle cx="50" cy="76" r="8" fill="#fff"/>`,
+
+  // ----- Inglés: Curious -----
+  sol: `<g stroke="#f5a623" stroke-width="6" stroke-linecap="round">${Array.from({ length: 8 }, (_, i) => `<path d="M50 6 V18" transform="rotate(${i * 45} 50 50)"/>`).join('')}</g>
+    <circle cx="50" cy="50" r="24" fill="#ffd23f" stroke="#f5a623" stroke-width="3"/>`,
+
+  siete: `<rect x="10" y="10" width="80" height="80" rx="14" fill="#ffe7a8" stroke="#f5a623" stroke-width="4"/>
+    <path d="M32 28 H68 L46 76" fill="none" stroke="#1d4f91" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+  senor: persona({
+    ropa: '#5d6d7e',
+    pelo: '<path d="M35 29 Q35 16 50 16 Q65 16 65 29 Q58 21 50 21 Q42 21 35 29Z" fill="#4a3424"/>',
+    delante: '<path d="M42 37 Q46 33 50 36 Q54 33 58 37 Q54 40 50 38 Q46 40 42 37Z" fill="#4a3424"/>' +
+      '<path d="M48 50 H52 L54 66 L50 71 L46 66Z" fill="#d63c3c"/>'
+  }),
+
+  ninoAbrigado: persona({
+    ropa: '#8d5524',
+    pelo: '<path d="M34 27 Q34 11 50 11 Q66 11 66 27Z" fill="#d63c3c"/><circle cx="50" cy="10" r="5" fill="#fff"/><rect x="33" y="23" width="34" height="6" rx="3" fill="#fff"/>',
+    delante: '<path d="M37 46 Q50 52 63 46 L63 53 Q50 59 37 53Z" fill="#d63c3c"/><rect x="54" y="53" width="8" height="17" rx="2" fill="#d63c3c"/>' +
+      '<path d="M54 58 H62 M54 64 H62" stroke="#fff" stroke-width="2"/><circle cx="46" cy="64" r="2" fill="#5d3a1a"/><circle cx="46" cy="73" r="2" fill="#5d3a1a"/>'
+  }),
+
+  ninoBanador: persona({
+    ropa: '#f6c9a0',
+    detras: '<circle cx="86" cy="14" r="9" fill="#ffd23f"/>',
+    pelo: PELO_NINO,
+    delante: '<rect x="40" y="76" width="8" height="18" rx="3" fill="#f6c9a0"/><rect x="52" y="76" width="8" height="18" rx="3" fill="#f6c9a0"/>' +
+      '<path d="M35 70 H65 L67 84 H52 L50 79 L48 84 H33Z" fill="#3a7bd5"/><path d="M35 74 H65" stroke="#ffd23f" stroke-width="2"/>'
+  }),
+
+  munecoNieve: `<path d="M30 64 L10 50 M70 64 L90 50" stroke="#8d5524" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="50" cy="72" r="24" fill="#fff" stroke="#9fb3c8" stroke-width="2.5"/>
+    <circle cx="50" cy="36" r="16" fill="#fff" stroke="#9fb3c8" stroke-width="2.5"/>
+    <rect x="34" y="18" width="32" height="5" rx="2" fill="#333"/><rect x="40" y="2" width="20" height="18" rx="2" fill="#333"/>
+    <circle cx="44" cy="33" r="2.2" fill="#333"/><circle cx="56" cy="33" r="2.2" fill="#333"/><path d="M50 37 L63 40 L50 42Z" fill="#f57c00"/>
+    <path d="M36 48 Q50 54 64 48 L64 54 Q50 60 36 54Z" fill="#d63c3c"/>
+    <circle cx="50" cy="66" r="2.5" fill="#333"/><circle cx="50" cy="76" r="2.5" fill="#333"/><circle cx="50" cy="86" r="2.5" fill="#333"/>`,
+
+  hoguera: `<path d="M50 6 Q74 32 72 56 Q70 80 50 80 Q30 80 28 56 Q28 38 40 26 Q40 44 50 46 Q44 28 50 6Z" fill="#f57c00"/>
+    <path d="M50 34 Q63 50 61 62 Q59 78 50 78 Q41 78 39 62 Q39 52 50 34Z" fill="#ffd23f"/>
+    <rect x="14" y="76" width="72" height="10" rx="5" fill="#8d5524" transform="rotate(-12 50 81)"/>
+    <rect x="14" y="76" width="72" height="10" rx="5" fill="#6b3e1e" transform="rotate(12 50 81)"/>`,
+
+  nube: `<g fill="#b8c7d8"><circle cx="32" cy="54" r="16"/><circle cx="54" cy="42" r="22"/><circle cx="74" cy="56" r="15"/><rect x="16" y="52" width="72" height="20" rx="10"/></g>`,
+
+  viento: `<g fill="none" stroke="#3a7bd5" stroke-width="5" stroke-linecap="round">
+      <path d="M8 34 H58 Q74 34 74 22 Q74 12 64 12 Q56 12 58 22"/>
+      <path d="M8 54 H76 Q90 54 90 64 Q90 74 80 74 Q72 74 74 66"/>
+      <path d="M16 72 H50"/></g>
+    <path d="M26 90 Q34 78 46 84 Q38 96 26 90Z" fill="#7cb342"/><path d="M78 30 Q88 24 94 32 Q86 40 78 30Z" fill="#7cb342"/>`,
+
+  // ----- Inglés: Classroom -----
+  cera: `<g transform="rotate(-35 50 50)"><rect x="16" y="40" width="58" height="20" rx="3" fill="#e53935"/><path d="M74 41 L90 50 L74 59Z" fill="#e53935"/>
+    <rect x="30" y="40" width="34" height="20" fill="#ffd23f"/><path d="M36 40 V60 M58 40 V60" stroke="#e53935" stroke-width="2"/></g>`,
+
+  boligrafo: `<g transform="rotate(-35 50 50)"><rect x="18" y="45" width="56" height="10" rx="3" fill="#3a7bd5"/><path d="M74 45 L88 50 L74 55Z" fill="#aab4be"/>
+    <circle cx="88" cy="50" r="1.5" fill="#1d4f91"/><rect x="10" y="43" width="20" height="14" rx="4" fill="#1d4f91"/><rect x="14" y="38" width="20" height="4" rx="2" fill="#1d4f91"/></g>`,
+
+  lapiz: `<g transform="rotate(-35 50 50)"><rect x="22" y="43" width="52" height="14" fill="#ffd23f"/><path d="M22 48 H74" stroke="#e0a800" stroke-width="2"/>
+    <path d="M74 43 L90 50 L74 57Z" fill="#f2cf9b"/><path d="M85 47.7 L90 50 L85 52.3Z" fill="#333"/>
+    <rect x="14" y="43" width="9" height="14" fill="#aab4be"/><rect x="6" y="43" width="9" height="14" rx="3" fill="#f08fa8"/></g>`,
+
+  estuche: `<rect x="8" y="32" width="84" height="42" rx="20" fill="#3a7bd5"/><path d="M22 44 H78" stroke="#ffd23f" stroke-width="3" stroke-dasharray="3 2"/>
+    <rect x="74" y="40" width="6" height="16" rx="2" fill="#ffd23f"/><circle cx="30" cy="60" r="5" fill="#7fb0ec"/><circle cx="44" cy="62" r="3" fill="#7fb0ec"/>`,
+
+  pegamento: `<rect x="32" y="10" width="36" height="26" rx="5" fill="#d63c3c"/><rect x="34" y="34" width="32" height="58" rx="4" fill="#fff" stroke="#7a8794" stroke-width="2.5"/>
+    <rect x="35" y="50" width="30" height="24" fill="#2e9e4f"/><path d="M42 58 H58 M42 66 H54" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+
+  tijeras: `<path d="M50 54 L82 12" stroke="#9aa5b1" stroke-width="7" stroke-linecap="round"/><path d="M50 54 L18 12" stroke="#b8c4cf" stroke-width="7" stroke-linecap="round"/>
+    <path d="M50 54 L40 64 M50 54 L60 64" stroke="#d63c3c" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="33" cy="76" r="13" fill="none" stroke="#d63c3c" stroke-width="7"/><circle cx="67" cy="76" r="13" fill="none" stroke="#d63c3c" stroke-width="7"/>
+    <circle cx="50" cy="54" r="3.5" fill="#555"/>`,
+
+  libro: `<rect x="26" y="14" width="54" height="74" rx="3" fill="#fff" stroke="#bbb" stroke-width="1.5"/>
+    <rect x="20" y="12" width="56" height="76" rx="4" fill="#d63c3c"/><rect x="20" y="12" width="9" height="76" rx="3" fill="#a52a2a"/>
+    <rect x="37" y="26" width="30" height="10" rx="2" fill="#ffd23f"/>`,
+
+  regla: `<g transform="rotate(-30 50 50)"><rect x="6" y="38" width="88" height="24" rx="3" fill="#ffd23f" stroke="#c99a06" stroke-width="2"/>
+    <path d="M14 38 V50 M22 38 V45 M30 38 V50 M38 38 V45 M46 38 V50 M54 38 V45 M62 38 V50 M70 38 V45 M78 38 V50 M86 38 V45" stroke="#5d3a1a" stroke-width="2"/></g>`,
+
+  goma: `<g transform="rotate(-15 50 50)"><rect x="16" y="40" width="68" height="30" rx="6" fill="#c76a85"/><rect x="16" y="34" width="68" height="30" rx="6" fill="#f08fa8"/>
+    <path d="M52 34 H78 Q84 34 84 40 V58 Q84 64 78 64 H52Z" fill="#3a7bd5"/></g>`,
+
+  sacapuntas: `<rect x="16" y="28" width="68" height="48" rx="6" fill="#3a7bd5"/><circle cx="38" cy="52" r="13" fill="#1d4f91"/><circle cx="38" cy="52" r="6" fill="#0d2c55"/>
+    <rect x="56" y="36" width="18" height="32" rx="2" fill="#d5dde5" stroke="#7a8794" stroke-width="2"/><circle cx="65" cy="52" r="3" fill="#7a8794"/>`,
+
+  ordenador: `<rect x="18" y="16" width="64" height="44" rx="4" fill="#333"/><rect x="23" y="21" width="54" height="34" rx="2" fill="#6cc3f5"/>
+    <path d="M23 50 Q36 38 50 48 Q62 40 77 46 V55 H23Z" fill="#8fd16a"/>
+    <path d="M8 62 H92 L85 72 H15Z" fill="#9aa5b1"/><rect x="40" y="64" width="20" height="3" rx="1" fill="#7a8794"/>`,
+
+  papelera: `<path d="M22 26 H78 L70 92 H30Z" fill="#7a8794"/><rect x="18" y="20" width="64" height="9" rx="3" fill="#5d6873"/>
+    <path d="M38 34 L40 86 M50 34 V86 M62 34 L60 86" stroke="#5d6873" stroke-width="3" stroke-linecap="round"/>`,
+
+  armario: `<rect x="16" y="6" width="68" height="84" rx="3" fill="#a0632e" stroke="#5d3a1a" stroke-width="3"/><path d="M50 6 V90" stroke="#5d3a1a" stroke-width="3"/>
+    <circle cx="44" cy="48" r="3" fill="#f2c94c"/><circle cx="56" cy="48" r="3" fill="#f2c94c"/>
+    <rect x="20" y="90" width="8" height="6" fill="#5d3a1a"/><rect x="72" y="90" width="8" height="6" fill="#5d3a1a"/>`,
+
+  estanteria: `<path d="M60 20 H78 L75 34 H63Z" fill="#e67e00"/><path d="M69 20 Q58 6 62 2 Q70 8 69 20 Q76 4 84 8 Q76 14 69 20Z" fill="#4caf50"/>
+    <rect x="22" y="58" width="22" height="16" rx="2" fill="#3a7bd5"/>
+    <rect x="8" y="34" width="84" height="7" rx="2" fill="#a0632e"/><rect x="8" y="74" width="84" height="7" rx="2" fill="#a0632e"/>
+    <path d="M18 41 V52 L30 41Z M82 41 V52 L70 41Z M18 81 V92 L30 81Z M82 81 V92 L70 81Z" fill="#5d3a1a"/>`,
+
+  mesa: `<rect x="6" y="36" width="88" height="9" rx="2" fill="#c68642"/><rect x="12" y="45" width="6" height="46" fill="#7a8794"/><rect x="82" y="45" width="6" height="46" fill="#7a8794"/>`
 };
+
+// Pintura del color indicado en una cubeta, para colorear
+function cubeta(color) {
+  return `<path d="M26 32 Q50 2 74 32" fill="none" stroke="#7a8794" stroke-width="4"/>
+    <path d="M18 32 H82 L74 92 H26Z" fill="${color}" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="32" rx="32" ry="8" fill="${color}" stroke="#333" stroke-width="3"/><ellipse cx="50" cy="32" rx="25" ry="5" fill="#000" opacity=".2"/>
+    <path d="M30 40 Q34 60 38 58 Q42 56 40 40Z" fill="#fff" opacity=".35"/>`;
+}
+
+// Escenas de "in, on, under" compuestas con los dibujos de clase
+Object.assign(IMG, {
+  libroPapelera: `<g transform="rotate(-15 50 30)">${poner('libro', 30, 2, 44)}</g>${poner('papelera', 14, 26, 72)}`,
+  ordenadorMesa: `${poner('mesa', 0, 6, 100)}${poner('ordenador', 25, 6, 50)}`,
+  libroEstanteria: `${poner('libro', 32, 26, 48)}<rect x="8" y="68" width="84" height="8" rx="2" fill="#a0632e"/>
+    <path d="M18 76 V88 L30 76Z M82 76 V88 L70 76Z" fill="#5d3a1a"/>`,
+  ordenadorDebajoMesa: `<path d="M0 92 H100" stroke="#9aa5b1" stroke-width="3"/>${poner('mesa', 0, 0, 100)}${poner('ordenador', 28, 58, 44)}`,
+  libroArmario: `<rect x="20" y="6" width="60" height="88" fill="#5d3a1a"/><rect x="25" y="11" width="50" height="78" fill="#e8c9a0"/>
+    <rect x="25" y="52" width="50" height="4" fill="#a0632e"/>${poner('libro', 36, 20, 36)}
+    <path d="M20 6 L6 12 V88 L20 94Z M80 6 L94 12 V88 L80 94Z" fill="#a0632e" stroke="#5d3a1a" stroke-width="2"/>`
+});
 
 function manzana(color) {
   return `<path d="M50 30 Q30 16 18 36 Q8 60 26 82 Q38 96 50 88 Q62 96 74 82 Q92 60 82 36 Q70 16 50 30Z" fill="${color}"/>
@@ -395,3 +519,79 @@ const ESCENA = {
     ${bocadillo(4, 5, 72, 24, ['Yo me arrastro', 'por el suelo.'], 42, 66)}
     ${bocadillo(84, 5, 72, 24, ['¡Volar es', 'maravilloso!'], 124, 46)}`)
 };
+
+// ---------- Inglés: Family ----------
+
+const GAFAS = '<g fill="none" stroke="#333" stroke-width="1.5"><circle cx="44" cy="31" r="4.5"/><circle cx="56" cy="31" r="4.5"/><path d="M48.5 31 H51.5"/></g>';
+const falda = color => `<path d="M33 74 H67 L72 88 H28Z" fill="${color}"/>`;
+
+// Primer plano de la cara del niño para ver bien las emociones
+function caraNino(animo, extra = '') {
+  return `<rect x="22" y="86" width="56" height="14" rx="6" fill="#3a7bd5"/>
+    <g transform="translate(50 50) scale(2.4) translate(-50 -32)"><circle cx="50" cy="32" r="15" fill="#f6c9a0"/>${PELO_NINO}${cara(animo)}</g>${extra}`;
+}
+
+Object.assign(IMG, {
+  padre: persona({
+    ropa: '#2e7d5b',
+    pelo: '<path d="M35 30 Q34 15 50 16 Q66 15 65 30 Q62 21 50 21 Q40 21 35 30Z" fill="#222"/>',
+    delante: '<path d="M37 34 Q39 48 50 48 Q61 48 63 34 Q61 44 50 45 Q39 44 37 34Z" fill="#222"/>'
+  }),
+  madre: persona({
+    ropa: '#e91e63',
+    detras: '<path d="M34 30 Q30 52 36 60 H64 Q70 52 66 30Z" fill="#a0522d"/>',
+    pelo: '<path d="M35 30 Q34 15 50 16 Q66 15 65 30 Q58 20 50 22 Q42 20 35 30Z" fill="#a0522d"/>',
+    delante: falda('#e91e63')
+  }),
+  nina: persona({
+    ropa: '#ff7eb6',
+    detras: '<circle cx="32" cy="32" r="6" fill="#6b3e1e"/><circle cx="68" cy="32" r="6" fill="#6b3e1e"/>',
+    pelo: PELO_NINO,
+    delante: falda('#ff7eb6')
+  }),
+  tio: persona({
+    ropa: '#e67e00',
+    pelo: '<path d="M35 30 Q34 15 50 16 Q66 15 65 30 Q62 21 50 21 Q40 21 35 30Z" fill="#6b4f1d"/>',
+    delante: '<path d="M42 37 Q46 33 50 36 Q54 33 58 37 Q54 40 50 38 Q46 40 42 37Z" fill="#6b4f1d"/>'
+  }),
+  tia: persona({
+    ropa: '#8e44ad',
+    pelo: '<circle cx="50" cy="13" r="7" fill="#d35400"/><path d="M35 30 Q34 15 50 16 Q66 15 65 30 Q58 20 50 22 Q42 20 35 30Z" fill="#d35400"/>',
+    delante: GAFAS + falda('#8e44ad')
+  }),
+  abuelo: persona({
+    ropa: '#795548',
+    pelo: '<path d="M35 32 Q34 20 40 19 L40 25 Q37 27 36 32Z M65 32 Q66 20 60 19 L60 25 Q63 27 64 32Z" fill="#ddd"/>',
+    delante: GAFAS + '<path d="M42 37 Q46 33 50 36 Q54 33 58 37 Q54 40 50 38 Q46 40 42 37Z" fill="#ddd"/>' +
+      '<path d="M74 72 V94 M74 72 Q74 65 81 67" fill="none" stroke="#5d3a1a" stroke-width="3" stroke-linecap="round"/>'
+  }),
+  abuela: persona({
+    ropa: '#9575cd',
+    pelo: '<circle cx="50" cy="14" r="7" fill="#ddd"/><path d="M35 30 Q34 15 50 16 Q66 15 65 30 Q58 20 50 22 Q42 20 35 30Z" fill="#ddd"/>',
+    delante: GAFAS + falda('#9575cd')
+  }),
+  bebe: `<ellipse cx="50" cy="74" rx="27" ry="22" fill="#bfe7ff" stroke="#7fb0ec" stroke-width="2"/>
+    <circle cx="34" cy="64" r="5" fill="#f6c9a0"/><circle cx="66" cy="64" r="5" fill="#f6c9a0"/>
+    <circle cx="50" cy="40" r="22" fill="#f6c9a0"/><path d="M46 19 Q50 12 54 19" fill="none" stroke="#6b3e1e" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="42" cy="38" r="2.5" fill="#333"/><circle cx="58" cy="38" r="2.5" fill="#333"/>
+    <circle cx="36" cy="46" r="3" fill="#f4a3a3"/><circle cx="64" cy="46" r="3" fill="#f4a3a3"/>
+    <circle cx="50" cy="51" r="5" fill="#ff7eb6"/><circle cx="50" cy="51" r="2" fill="#fff"/>`,
+
+  caraContenta: caraNino('contento'),
+  caraTriste: caraNino('triste'),
+  caraEmocionada: caraNino('risa', estrella(14, 20, 9, '#ffd23f') + estrella(86, 18, 8, '#ffd23f') + estrella(88, 70, 6, '#ff7eb6') + estrella(12, 68, 6, '#ff7eb6')),
+  caraPreocupada: caraNino('preocupado')
+});
+
+// Coloca a una persona de pie con los pies en la línea del suelo (y = 62)
+const dePie = (img, cx, tam) => poner(img, cx - tam / 2, 62 - tam * 0.94, tam);
+
+Object.assign(ESCENA, {
+  familia: `<svg viewBox="0 10 200 54" role="img">
+    ${dePie('abuelo', 16, 44)}${dePie('abuela', 38, 42)}${dePie('padre', 70, 48)}${dePie('nino', 78, 32)}
+    ${dePie('madre', 106, 48)}${dePie('nina', 114, 31)}${dePie('tio', 146, 46)}${dePie('tia', 172, 44)}</svg>`,
+  familiaAdjetivos: `<svg viewBox="0 10 228 54" role="img">
+    ${dePie('abuelo', 14, 44)}${dePie('abuela', 36, 42)}${dePie('padre', 66, 48)}${dePie('nino', 74, 25)}
+    ${dePie('madre', 102, 62)}${dePie('nina', 110, 31)}${dePie('tio', 138, 46)}${dePie('tia', 160, 44)}
+    ${poner('perro', 164, 62 - 64 * 0.88, 64)}</svg>`
+});
